@@ -1,6 +1,6 @@
 import { db } from "@/db";
-import { academicYears, classrooms, studentEnrollments, students } from "@/db/schema";
-import { and, asc, eq, gte, ilike, isNull, lte, or, sql } from "drizzle-orm";
+import { academicYears, classrooms, reRegistrations, studentEnrollments, students } from "@/db/schema";
+import { and, asc, eq, gte, ilike, isNull, lte, ne, notExists, or, sql } from "drizzle-orm";
 
 export async function getStudentsList({
   page = 1,
@@ -89,6 +89,24 @@ export async function getStudentsList({
 
   if (status && status !== "all") {
     conditions.push(eq(students.status, status));
+  }
+
+  if (status === "aktif" && targetAcademicYearId) {
+    conditions.push(
+      notExists(
+        db
+          .select({ id: reRegistrations.id })
+          .from(reRegistrations)
+          .where(
+            and(
+              eq(reRegistrations.studentId, students.id),
+              eq(reRegistrations.academicYearId, targetAcademicYearId),
+              isNull(reRegistrations.deletedAt),
+              ne(reRegistrations.status, "confirmed")
+            )
+          )
+      )
+    );
   }
 
   if (ageMin || ageMax) {
