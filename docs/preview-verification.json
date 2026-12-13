@@ -1,31 +1,70 @@
 {
-  "date": "2026-12-13",
-  "timezone": "Asia/Jakarta",
+  "date": "2026-12-14",
   "product": "Velora-School-Management",
-  "scope": "unauthenticated local preview only",
-  "http": {
-    "route": "/login",
-    "status": 200
+  "scope": "local main-feature documentation preview",
+  "status": "CAPTURED",
+  "source_commit": "7a9c0424dfb563780c1050dcdfda5b97da5d5854",
+  "browser": "Chromium via Playwright",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
   },
-  "page_errors": [],
-  "assets": {
-    "ui-preview.png": {
-      "width": 1440,
+  "screens": [
+    {
+      "route": "/",
+      "file": "overview.png",
+      "status": 200,
+      "title": "Dashboard sekolah demo",
+      "width": 1600,
       "height": 1000,
-      "sha256": "c7d1dd14126b42f62ebff3d76a4f1af193499fab4d3223b8c971dea98f5ad8eb"
+      "sha256": "b1f84d8520b501328a13316511347a16fc1273ad743d77e85a85cfcc9dbf5e92"
     },
-    "stack-diagram.png": {
-      "width": 2000,
-      "height": 1080,
-      "sha256": "0a2e94a6c6e6a5024dd722dfa3c78aa9b8cf3d45ce55004bc47f7e5c3578230d"
+    {
+      "route": "/students",
+      "file": "feature-main.png",
+      "status": 200,
+      "title": "Daftar siswa sintetis",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "1619026054f66313e5bfd4159519380f62746792903038aee19a7a5c252ccf8e"
+    },
+    {
+      "route": "/classrooms",
+      "file": "feature-result.png",
+      "status": 200,
+      "title": "Manajemen kelas",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "90ead3e0f5b505c4bc330568633c28f6dd1522809d53ed2c0215775362dd02b1"
     }
-  },
-  "checks": [],
-  "source_commit": "fa27f8dbacd39829326b6a0e8281b1fd0718e32a",
-  "brand_logo": {
-    "path": "docs/assets/velora-logo.jpg",
-    "mime_type": "image/jpeg",
-    "sha256": "6855e36ca08b4fa8c8f6432546a8f82553f4f07e367127943b8b94a638fad6db",
-    "source": "Owner-provided logo 1 velora.jpg; copied unchanged"
+  ],
+  "page_errors": [],
+  "authentication": "regular login form",
+  "database": "isolated local sandbox; no production data",
+  "limitations": [
+    "Historical migrations differ from the active schema. A new empty sandbox was aligned to the current schema; one tenant, 18 synthetic students, three classes and enrollment records were provisioned. The annual-transition prompt was dismissed using its normal UI action. Application source was not changed."
+  ],
+  "qa_status_revalidated": false,
+  "production_integrations_verified": false,
+  "visual_review": "contact-sheet inspection; no screenshot retouching",
+  "previous_preview": {
+    "date": "2026-12-13",
+    "scope": "unauthenticated local preview only",
+    "http": {
+      "route": "/login",
+      "status": 200
+    },
+    "assets": {
+      "ui-preview.png": {
+        "width": 1440,
+        "height": 1000,
+        "sha256": "c7d1dd14126b42f62ebff3d76a4f1af193499fab4d3223b8c971dea98f5ad8eb"
+      },
+      "stack-diagram.png": {
+        "width": 2000,
+        "height": 1080,
+        "sha256": "0a2e94a6c6e6a5024dd722dfa3c78aa9b8cf3d45ce55004bc47f7e5c3578230d"
+      }
+    }
   }
 }

@@ -1,34 +1,26 @@
-# Verifikasi preview: Velora School Management
+# Preview verification — Velora-School-Management
 
-Tanggal: 2026-12-13 (Asia/Jakarta).
+Date: 2026-12-14. Status: **CAPTURED**. Source revision: `7a9c0424dfb563780c1050dcdfda5b97da5d5854`.
 
-Revisi source saat capture: `fa27f8dbacd39829326b6a0e8281b1fd0718e32a`.
+## Bahasa Indonesia
 
-## Hasil aktual
+Preview ini diambil dari aplikasi lokal melalui browser. Logo README menggunakan file pemilik yang disalin identik. Screenshot login lama tetap menjadi bukti historis dan tidak dihitung sebagai preview utama. Pengujian ini tidak memperbarui status QA/legal seluruh produk.
 
-- GET `/login`: HTTP 200.
-- Screenshot: [ui-preview.png](assets/ui-preview.png), viewport 1440 x 1000.
-- Browser: Chromium headless melalui Playwright, konteks browser baru, tanpa sesi login tersimpan.
-- Error JavaScript halaman yang tercatat: 0.
-- Diagram: [stack-diagram.png](assets/stack-diagram.png), dirender dari HTML dengan Chromium pada skala 2.
-- Versi dalam diagram berasal dari manifest repository, bukan klaim versi produksi.
+## English
 
-## Lingkungan dan batas verifikasi
+These previews were captured from the running local application. README logos retain the owner-provided bytes. The previous login screenshot is historical evidence and is not counted as a main-feature preview. This work does not revalidate the full product QA or legal status.
 
-Kredensial dummy dan target database lokal dipakai untuk preview; tidak ada login, migrasi, seeder, atau akses database produksi pada sesi ini.
+## Screens / Tampilan
 
-Request browser ke host eksternal diblokir selama capture. Font atau aset eksternal yang tidak tersedia dapat berbeda dari instalasi yang terhubung internet. Ini adalah smoke test halaman publik/login, bukan pengujian E2E, pembayaran, hak akses, isolasi tenant, atau seluruh fitur aplikasi.
+| Route | Screenshot | HTTP | Dimensions |
+|---|---|---|---|
+| `/` | [PNG](assets/overview.png) | 200 | 1600×1000 |
+| `/students` | [PNG](assets/feature-main.png) | 200 | 1600×1000 |
+| `/classrooms` | [PNG](assets/feature-result.png) | 200 | 1600×1000 |
 
-Perubahan produk ini terbatas pada dokumentasi dan aset; source aplikasi tidak diubah.
+## Evidence and limitations / Bukti dan batas pengujian
 
+- Historical migrations differ from the active schema. A new empty sandbox was aligned to the current schema; one tenant, 18 synthetic students, three classes and enrollment records were provisioned. The annual-transition prompt was dismissed using its normal UI action. Application source was not changed.
 
-
-Server preview yang dibuat sesi ini sudah dihentikan. File environment sementara dikembalikan ke kondisi sebelum capture.
-
-## Status rilis
-
-Screenshot yang berhasil tidak mengubah hasil QA, temuan keamanan, atau keputusan lisensi dari audit sebelumnya. Ketentuan komersial tetap `PENDING OWNER APPROVAL`; harga belum disetujui dan `marketing_approved: false`. Commit sesi ini hanya lokal pada branch `commercial`. Tidak ada push, deployment, atau ZIP baru.
-
-## Bukti aset
-
-Lihat [preview-verification.json](preview-verification.json) untuk route, dimensi, dan checksum aset; [ASSET-SOURCES.md](ASSET-SOURCES.md) memuat sumber logo diagram.
+Checksums, viewport and source revision: [preview-verification.json](preview-verification.json). No passwords, session cookies or database credentials are included.
+No push, deployment, ZIP regeneration or owner license/pricing approval was performed.
