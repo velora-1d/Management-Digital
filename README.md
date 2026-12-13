@@ -1,4 +1,4 @@
-# 🏫 Management Digital (ERP Sekolah & Madrasah Modern)
+# Velora School ERP (Management Digital)
 
 <div align="center">
 
@@ -23,11 +23,33 @@ Didesain, Dirancang, dan Dikembangkan di Bawah Naungan Ekosistem Resmi:
 
 ---
 
-## 📖 1. Tentang Platform Management Digital
+## Preview aplikasi dan stack
+
+Tampilan `/login` diambil dari aplikasi lokal pada 13 Desember 2026, tanpa login atau data operasional. Integrasi eksternal dan alur setelah login belum diuji pada preview ini.
+
+![Preview Velora School ERP (Management Digital)](docs/assets/ui-preview.png)
+
+### Stack diagram
+
+![Stack Velora School ERP (Management Digital)](docs/assets/stack-diagram.png)
+
+Diagram menunjukkan dependensi yang dideklarasikan di `package.json`. Garis putus-putus menunjukkan hubungan dependensi, bukan bukti panggilan runtime atau deployment.
+
+| Komponen | Versi/rentang pada manifest |
+|---|---|
+| React | `^19.0.0` |
+| Next.js | `^15.5.20` |
+| Drizzle ORM | `^0.45.2` |
+| Tailwind CSS | `^4.0.0` |
+| TypeScript | `^5.7.2` |
+
+Lihat [hasil verifikasi preview](docs/VERIFICATION.md) dan [sumber aset diagram](docs/ASSET-SOURCES.md). Folder paket ini bernama `Velora-School-ERP`; nama remote GitHub pada panduan clone mengikuti repositori asal.
+
+## 1. Tentang Platform Management Digital
 
 **Management Digital** adalah platform ERP institusi pendidikan terintegrasi yang dibangun untuk mendigitalkan seluruh siklus tata kelola sekolah, madrasah (MI, MTs, MA), dan pondok pesantren di Indonesia. Sistem ini mengintegrasikan seluruh proses operasional mulai dari penerimaan siswa baru, pembelajaran akademik, manajemen keuangan dan infaq/SPP, tabungan, koperasi, kepegawaian (HRD & Payroll), sarpras inventaris, persuratan tata usaha, hingga website portal profil madrasah (CMS) dalam satu kesatuan sistem real-time.
 
-### 🌟 Nilai Keunggulan Utama:
+### Nilai Keunggulan Utama:
 1. **Multi-Jenjang Terpadu (Header Tenant Switcher)**:
    - Mendukung pergantian jenjang aktif (misal: MTs, MA, MI, Pondok Pesantren) secara instan melalui *Header Switcher* tanpa reload penuh.
    - Hak akses jenjang terproteksi dengan otorisasi 6-digit PIN keamanan.
@@ -46,7 +68,7 @@ Didesain, Dirancang, dan Dikembangkan di Bawah Naungan Ekosistem Resmi:
 
 ---
 
-## 🏛️ 2. Arsitektur & Stack Teknologi
+## 2. Arsitektur & Stack Teknologi
 
 ```mermaid
 graph TD
@@ -87,7 +109,7 @@ graph TD
 
 ---
 
-## 📱 3. Cakupan Modul Sistem (37 Modul Terpadu)
+## 3. Cakupan Modul Sistem (37 Modul Terpadu)
 
 ### A. Kesiswaan & Penerimaan Murid
 1. **Penerimaan Siswa Baru (PPDB)** (`/ppdb`): Formulir pendaftaran calon siswa dengan `RightDrawer`, verifikasi administrasi, dan seleksi penerimaan.
@@ -145,7 +167,7 @@ graph TD
 
 ---
 
-## 🛠️ 4. Panduan Menjalankan Aplikasi
+## 4. Panduan Menjalankan Aplikasi
 
 ### Prasyarat Sistem:
 - **Node.js**: Versi `22.x` atau lebih baru yang kompatibel dengan dependensi
@@ -197,7 +219,7 @@ graph TD
 
 ---
 
-## 🐳 5. Deployment Menggunakan Docker & Docker Swarm
+## 5. Deployment Menggunakan Docker & Docker Swarm
 
 Contoh referensi untuk administrator berwenang. Uji image di staging terlebih dahulu; jangan menjalankan pembaruan service produksi tanpa persetujuan.
 
@@ -213,7 +235,7 @@ docker service update --image management-digital-app:latest --force management-d
 
 ---
 
-## 📂 6. Struktur Direktori Proyek
+## 6. Struktur Direktori Proyek
 
 ```plaintext
 Management-Digital/
@@ -252,7 +274,7 @@ Management-Digital/
 
 ---
 
-## 📄 7. Hak Cipta & Lisensi
+## 7. Hak Cipta & Lisensi
 
 Proyek ini dikembangkan dan dipelihara secara resmi oleh:  
 🏢 **Velora Development Network** ([@velora-1d](https://github.com/velora-1d))  
@@ -262,10 +284,28 @@ Ketentuan lisensi komersial dan hak distribusi harus dikonfirmasi sebelum penjua
 
 Management Digital ditujukan untuk sekolah, madrasah, pesantren dan pengembang sistem pendidikan. Cakupan 37 modul mengikuti dokumentasi proyek; revisi ini tidak mencakup pengujian ulang setiap modul atau sertifikasi keamanan. Gunakan data sintetis untuk demo, kredensial unik, HTTPS, serta verifikasi isolasi tenant dan hak akses sebelum distribusi. Jangan menyertakan data siswa, pegawai, backup produksi atau aset tanpa izin.
 
-Velora ID — Bandung
+Velora ID - Bandung
 
 - Website: https://ve-lora.my.id
 - WhatsApp: https://wa.me/6285117776596
 - Email: velora648@gmail.com
 
 Instalasi, revisi, maintenance dan pengembangan khusus mengikuti kesepakatan. Harga dan publikasi belum disetujui.
+
+## System requirements dan testing
+
+Manifest mensyaratkan Node.js `>=22`. Gunakan npm dan database PostgreSQL terpisah, lalu salin `.env.example` ke `.env` dan isi `DATABASE_URL` serta `JWT_SECRET`. Konfigurasi storage dan AI mengikuti integrasi yang digunakan.
+
+```bash
+npm run type-check
+npm run lint
+npm run build
+```
+
+Manifest tidak mencantumkan skrip `test`. Pengujian modul, migrasi, autentikasi, dan isolasi tenant tetap diperlukan sebelum distribusi. Sesi dokumentasi ini hanya memverifikasi preview login.
+
+## Troubleshooting
+
+- Koneksi database gagal: periksa `DATABASE_URL`, izin database, dan konfigurasi TLS.
+- Sesi tidak valid: periksa `JWT_SECRET` dan konfigurasi cookie/HTTPS.
+- Build instalasi gagal pada dependensi tarball `xlsx`: periksa kebijakan `allow-remote` package manager; tinjau sumber tarball sebelum mengizinkannya.

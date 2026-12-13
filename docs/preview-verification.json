@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Jakarta",
+  "product": "Velora-School-ERP",
+  "scope": "unauthenticated local preview only",
+  "http": {
+    "route": "/login",
+    "status": 200
+  },
+  "page_errors": [],
+  "assets": {
+    "ui-preview.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "c7d1dd14126b42f62ebff3d76a4f1af193499fab4d3223b8c971dea98f5ad8eb"
+    },
+    "stack-diagram.png": {
+      "width": 2000,
+      "height": 1080,
+      "sha256": "d022127495e969b13279831757eb6922a29b0051f2d8fd4a66f9a0d7890a961c"
+    }
+  },
+  "checks": [],
+  "source_commit": "fa27f8dbacd39829326b6a0e8281b1fd0718e32a"
+}

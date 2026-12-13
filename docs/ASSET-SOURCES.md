@@ -1,0 +1,14 @@
+# Sumber aset diagram
+
+Diagram dependensi dibuat dengan [stack-diagram](https://github.com/caru-ini/stack-diagram), lalu dirender dari HTML memakai Chromium. Logo hanya mengidentifikasi teknologi; merek dan logo tetap milik pemegangnya. Screenshot UI berasal dari aplikasi lokal pada revisi source ini.
+
+| Logo | Sumber file | Katalog |
+|---|---|---|
+| browser | [SVG](https://cdn.jsdelivr.net/npm/lucide-static/icons/globe.svg) | lucide |
+| react | [SVG](https://svgl.app/library/react_light.svg) | svgl |
+| nextjs | [SVG](https://svgl.app/library/nextjs_icon_dark.svg) | svgl |
+| drizzle | [SVG](https://svgl.app/library/drizzle-orm_light.svg) | svgl |
+| tailwindcss | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg) | devicon |
+| typescript | [SVG](https://svgl.app/library/typescript.svg) | svgl |
+
+Geist dan JetBrains Mono berasal dari font bawaan skill, dengan lisensi SIL OFL 1.1. Garis putus-putus menunjukkan dependensi manifest. Posisi node membedakan klien, aplikasi, serta build/styling agar pembaca dapat membaca stack dari kiri ke kanan.

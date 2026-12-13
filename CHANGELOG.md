@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased - 2026-12-13
+
+- Add a local UI preview, a manifest-based stack diagram, asset sources, and verification evidence to the commercial README.
+- Keep deployment, ZIP packaging, remote push, and final commercial terms pending.
+
 All notable changes to **Management Digital** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) aligned with `package.json` (`0.1.0`).
