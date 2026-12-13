@@ -12,7 +12,7 @@
 
 <br/>
 
-**Sistem Informasi Manajemen Sekolah Terpadu & Multi-Jenjang Berstandar Enterprise**  
+**Sistem Informasi Manajemen Sekolah Terpadu & Multi-Jenjang untuk Operasional Pendidikan**  
 *All-in-One School Enterprise Resource Planning (ERP) & Madrasah Operating System*
 
 Didesain, Dirancang, dan Dikembangkan di Bawah Naungan Ekosistem Resmi:  
@@ -148,7 +148,7 @@ graph TD
 ## 🛠️ 4. Panduan Menjalankan Aplikasi
 
 ### Prasyarat Sistem:
-- **Node.js**: Versi `20.x` atau `22.x` (LTS direkomendasikan)
+- **Node.js**: Versi `22.x` atau lebih baru yang kompatibel dengan dependensi
 - **NPM / PNPM**: Node Package Manager
 - **PostgreSQL**: Versi `15+` atau `16+`
 - **Docker**: (Opsional untuk deployment swarm/container)
@@ -157,25 +157,25 @@ graph TD
 
 1. **Clone Repositori**:
    ```bash
-   git clone https://github.com/velora-1d/Management-Digital.git
+   git clone --branch commercial https://github.com/velora-1d/Management-Digital.git
    cd Management-Digital
    ```
 
 2. **Instal Dependensi**:
    ```bash
-   npm install
+   npm ci # jika package-lock.json tersedia; jika tidak, npm install
    ```
 
 3. **Konfigurasi Environment (`.env`)**:
    Salin berkas konfigurasi lingkungan dan sesuaikan kredensial basis data:
    ```env
    DATABASE_URL="postgresql://username:password@localhost:5432/management_digital?sslmode=disable"
-   JWT_SECRET="your-super-secret-jwt-key"
+   JWT_SECRET="<secret acak unik, minimal 32 byte>"
    NEXT_PUBLIC_APP_URL="http://localhost:3000"
    ```
 
 4. **Migrasi Basis Data**:
-   Sinkronkan struktur tabel ke PostgreSQL menggunakan Drizzle:
+   Gunakan database lokal kosong. Tinjau migrasi dan backup sebelum perubahan skema; jangan jalankan db:push pada database produksi:
    ```bash
    npm run db:push
    # atau jalankan skrip migrasi
@@ -192,11 +192,14 @@ graph TD
    ```bash
    npm run build
    npm start
+   # Server produksi lokal menggunakan port 3002
    ```
 
 ---
 
 ## 🐳 5. Deployment Menggunakan Docker & Docker Swarm
+
+Contoh referensi untuk administrator berwenang. Uji image di staging terlebih dahulu; jangan menjalankan pembaruan service produksi tanpa persetujuan.
 
 Proyek ini telah dikonfigurasi dengan `Dockerfile` multi-stage build yang sangat efisien (berbasis `node:22-bookworm-slim`):
 
@@ -253,4 +256,16 @@ Management-Digital/
 
 Proyek ini dikembangkan dan dipelihara secara resmi oleh:  
 🏢 **Velora Development Network** ([@velora-1d](https://github.com/velora-1d))  
-Seluruh hak cipta dilindungi undang-undang. Sistem ini dilindungi di bawah lisensi komersial dan tertutup institusi terkait.
+Ketentuan lisensi komersial dan hak distribusi harus dikonfirmasi sebelum penjualan; file LICENSE root belum ditemukan. Pertahankan pemberitahuan hak cipta dan lisensi pihak ketiga yang berlaku.
+
+## 8. Edisi source code dan dukungan
+
+Management Digital ditujukan untuk sekolah, madrasah, pesantren dan pengembang sistem pendidikan. Cakupan 37 modul mengikuti dokumentasi proyek; revisi ini tidak mencakup pengujian ulang setiap modul atau sertifikasi keamanan. Gunakan data sintetis untuk demo, kredensial unik, HTTPS, serta verifikasi isolasi tenant dan hak akses sebelum distribusi. Jangan menyertakan data siswa, pegawai, backup produksi atau aset tanpa izin.
+
+Velora ID — Bandung
+
+- Website: https://ve-lora.my.id
+- WhatsApp: https://wa.me/6285117776596
+- Email: velora648@gmail.com
+
+Instalasi, revisi, maintenance dan pengembangan khusus mengikuti kesepakatan. Harga dan publikasi belum disetujui.
