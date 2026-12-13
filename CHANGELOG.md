@@ -2,6 +2,8 @@
 
 ## Unreleased - 2026-12-13
 
+- Rename the commercial product and local package folder to Velora School Management (`Velora-School-Management`).
+
 - Add a local UI preview, a manifest-based stack diagram, asset sources, and verification evidence to the commercial README.
 - Keep deployment, ZIP packaging, remote push, and final commercial terms pending.
 

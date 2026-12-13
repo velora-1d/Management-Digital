@@ -1,7 +1,7 @@
 {
   "date": "2026-12-13",
   "timezone": "Asia/Jakarta",
-  "product": "Velora-School-ERP",
+  "product": "Velora-School-Management",
   "scope": "unauthenticated local preview only",
   "http": {
     "route": "/login",
@@ -17,7 +17,7 @@
     "stack-diagram.png": {
       "width": 2000,
       "height": 1080,
-      "sha256": "d022127495e969b13279831757eb6922a29b0051f2d8fd4a66f9a0d7890a961c"
+      "sha256": "0a2e94a6c6e6a5024dd722dfa3c78aa9b8cf3d45ce55004bc47f7e5c3578230d"
     }
   },
   "checks": [],

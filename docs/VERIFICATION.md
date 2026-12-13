@@ -1,4 +1,4 @@
-# Verifikasi preview: Velora School ERP (Management Digital)
+# Verifikasi preview: Velora School Management
 
 Tanggal: 2026-12-13 (Asia/Jakarta).
 

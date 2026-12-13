@@ -1,4 +1,4 @@
-# Velora School ERP (Management Digital)
+# Velora School Management
 
 <div align="center">
 
@@ -27,11 +27,11 @@ Didesain, Dirancang, dan Dikembangkan di Bawah Naungan Ekosistem Resmi:
 
 Tampilan `/login` diambil dari aplikasi lokal pada 13 Desember 2026, tanpa login atau data operasional. Integrasi eksternal dan alur setelah login belum diuji pada preview ini.
 
-![Preview Velora School ERP (Management Digital)](docs/assets/ui-preview.png)
+![Preview Velora School Management](docs/assets/ui-preview.png)
 
 ### Stack diagram
 
-![Stack Velora School ERP (Management Digital)](docs/assets/stack-diagram.png)
+![Stack Velora School Management](docs/assets/stack-diagram.png)
 
 Diagram menunjukkan dependensi yang dideklarasikan di `package.json`. Garis putus-putus menunjukkan hubungan dependensi, bukan bukti panggilan runtime atau deployment.
 
@@ -43,7 +43,7 @@ Diagram menunjukkan dependensi yang dideklarasikan di `package.json`. Garis putu
 | Tailwind CSS | `^4.0.0` |
 | TypeScript | `^5.7.2` |
 
-Lihat [hasil verifikasi preview](docs/VERIFICATION.md) dan [sumber aset diagram](docs/ASSET-SOURCES.md). Folder paket ini bernama `Velora-School-ERP`; nama remote GitHub pada panduan clone mengikuti repositori asal.
+Lihat [hasil verifikasi preview](docs/VERIFICATION.md) dan [sumber aset diagram](docs/ASSET-SOURCES.md). Folder paket ini bernama `Velora-School-Management`; nama remote GitHub pada panduan clone mengikuti repositori asal.
 
 ## 1. Tentang Platform Management Digital
 
